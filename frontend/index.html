@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeuroLotería: aprende jugando sobre el sistema nervioso.">
+    <title>NeuroLotería | Sistema Nervioso</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🧠 NeuroLotería</div>
+        <p>Aprende sobre el Sistema Nervioso jugando</p>
+    </header>
+
+    <main class="container">
+
+        <section class="game-info">
+            <div>
+                <h2>¡Bienvenido a NeuroLotería!</h2>
+                <p>Juega en tiempo real con otras personas desde sus dispositivos.</p>
+            </div>
+            <div class="players-info">
+                <span>Jugadores: <strong id="player-count">0</strong></span>
+                <span>Cartas restantes: <strong id="remaining">24</strong></span>
+            </div>
+        </section>
+
+        <section class="room-setup" aria-labelledby="room-setup-title">
+            <h2 id="room-setup-title">Conéctate a una partida</h2>
+            <label for="player-name">Tu nombre</label>
+            <input id="player-name" type="text" maxlength="24" autocomplete="nickname" placeholder="Ej. Alex">
+            <div class="room-actions">
+                <button id="create-room">Crear sala</button>
+                <label class="sr-only" for="room-code-input">Código de sala</label>
+                <input id="room-code-input" type="text" maxlength="6" autocomplete="off" placeholder="CÓDIGO">
+                <button id="join-room">Unirse</button>
+            </div>
+            <p id="connection-status" class="connection-status" role="status">Conectando al servidor...</p>
+        </section>
+
+        <section id="room-panel" class="room-panel" hidden aria-live="polite">
+            <div class="room-heading">
+                <div>
+                    <p class="eyebrow">Sala de juego</p>
+                    <h2 id="room-code">------</h2>
+                </div>
+                <div class="room-buttons">
+                    <button id="copy-invite" class="secondary-button">Copiar invitación</button>
+                    <button id="leave-room" class="secondary-button">Salir de sala</button>
+                </div>
+            </div>
+            <p id="room-status" class="room-status"></p>
+            <ul id="player-list" class="player-list"></ul>
+            <button id="start-game" disabled>Iniciar partida</button>
+        </section>
+
+        <section class="controls">
+            <button id="draw-card" disabled>Sacar carta</button>
+            <button id="repeat-card" disabled>Repetir voz</button>
+        </section>
+
+        <section class="announcement">
+            <h3>Carta anunciada</h3>
+            <div id="current-card">
+                <span class="placeholder">🎴</span>
+                <p>Esperando la primera carta...</p>
+            </div>
+        </section>
+
+        <section class="board-section">
+            <h2>Tu tablero</h2>
+            <div id="boards" class="boards">
+                <p>Únete a una sala para recibir tu tablero.</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h3>Cartas anunciadas</h3>
+            <div id="history" class="history"></div>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    </main>
+
+    <footer>
+        <p>NeuroLotería © 2026 | Proyecto educativo</p>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>

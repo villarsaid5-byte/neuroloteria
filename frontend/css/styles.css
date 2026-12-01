@@ -1,0 +1,465 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172a3a;
+    background: #f3f7f5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --ink: #172a3a;
+    --muted: #647783;
+    --green: #147d66;
+    --green-dark: #0c5d4c;
+    --mint: #e4f4ee;
+    --line: #dce8e3;
+    --paper: #ffffff;
+    --gold: #f3bd55;
+    --shadow: 0 16px 40px rgb(23 42 58 / 8%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgb(196 235 220 / 45%), transparent 36rem),
+        var(--background, #f3f7f5);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    padding: 0.7rem 1.15rem;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: var(--green);
+    box-shadow: 0 5px 12px rgb(20 125 102 / 16%);
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgb(243 189 85 / 75%);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.52;
+    box-shadow: none;
+}
+
+.header {
+    padding: 2rem 1.25rem 1.7rem;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(120deg, #0d6656, #16866a 65%, #53a477);
+}
+
+.logo {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.header p {
+    margin: 0.35rem 0 0;
+    color: rgb(255 255 255 / 84%);
+}
+
+.container {
+    width: min(100% - 2rem, 1050px);
+    margin: 1.8rem auto 3rem;
+}
+
+.game-info,
+.room-setup,
+.room-panel,
+.announcement,
+.board-section,
+.history-section {
+    margin-bottom: 1.25rem;
+    padding: clamp(1.1rem, 3vw, 1.65rem);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h2,
+h3 {
+    font-family: inherit;
+}
+
+.game-info h2,
+.room-setup h2,
+.board-section h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.35rem;
+}
+
+.game-info p,
+.room-status {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+.players-info {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.players-info strong {
+    color: var(--ink);
+}
+
+.room-setup label {
+    display: block;
+    margin: 1rem 0 0.45rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.room-setup input {
+    min-height: 46px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--ink);
+    background: #fbfdfc;
+}
+
+#player-name {
+    width: min(100%, 380px);
+}
+
+.room-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+}
+
+.room-actions label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.room-actions input {
+    width: 150px;
+    text-transform: uppercase;
+}
+
+.room-actions button:first-child {
+    margin-right: 0.5rem;
+}
+
+.connection-status {
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.room-panel {
+    border-color: #b7ddd0;
+    background: linear-gradient(135deg, #f3fbf7, #fff 75%);
+}
+
+.room-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.room-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.1rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.room-heading h2 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+}
+
+.secondary-button {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: #fff;
+    box-shadow: none;
+}
+
+.secondary-button:hover:not(:disabled) {
+    color: #fff;
+}
+
+.room-status {
+    margin-top: 0.7rem;
+}
+
+.player-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.player-list li {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: #345148;
+    background: #fff;
+    font-size: 0.85rem;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+}
+
+.announcement {
+    min-height: 255px;
+    text-align: center;
+    background: linear-gradient(145deg, #fff, #f7fbf9);
+}
+
+.announcement > h3,
+.history-section h3 {
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#current-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+}
+
+#current-card p {
+    max-width: 580px;
+    margin: 0;
+    color: var(--muted);
+}
+
+.card-emoji {
+    font-size: 3.4rem;
+    line-height: 1.2;
+}
+
+#current-card h2 {
+    margin: 0;
+    font-size: 1.65rem;
+}
+
+#current-card strong {
+    margin-top: 0.45rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    color: var(--green-dark);
+    background: var(--mint);
+    font-size: 0.8rem;
+}
+
+.placeholder {
+    font-size: 2.4rem;
+}
+
+.boards {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.5rem;
+}
+
+.boards > p {
+    color: var(--muted);
+    text-align: center;
+}
+
+.player-board {
+    width: min(100%, 690px);
+}
+
+.player-board h3 {
+    margin-bottom: 0.85rem;
+    text-align: center;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.loteria-card {
+    display: grid;
+    min-height: 112px;
+    place-content: center;
+    gap: 0.35rem;
+    padding: 0.65rem 0.35rem;
+    border: 2px solid #e1ece7;
+    border-radius: 14px;
+    color: var(--ink);
+    background: #fbfdfc;
+    box-shadow: none;
+    text-align: center;
+}
+
+.loteria-card:hover:not(:disabled) {
+    border-color: var(--green);
+    color: var(--ink);
+    background: #f1faf6;
+}
+
+.loteria-card span {
+    font-size: 1.8rem;
+}
+
+.loteria-card small {
+    font-size: clamp(0.65rem, 2vw, 0.82rem);
+    line-height: 1.2;
+}
+
+.loteria-card.marked {
+    border-color: var(--green);
+    color: var(--green-dark);
+    background: #d9f0e5;
+    box-shadow: inset 0 0 0 2px #fff;
+}
+
+.history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.history span {
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    color: #345148;
+    background: var(--mint);
+    font-size: 0.85rem;
+}
+
+.message {
+    min-height: 1.5rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    text-align: center;
+}
+
+footer {
+    padding: 1.3rem;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: min(100% - 1rem, 1050px);
+        margin-top: 0.75rem;
+    }
+
+    .game-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .players-info {
+        flex-wrap: wrap;
+    }
+
+    .room-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .room-buttons {
+        width: 100%;
+    }
+
+    .room-actions button:first-child {
+        margin-right: 0;
+    }
+
+    .board-grid {
+        gap: 0.35rem;
+    }
+
+    .loteria-card {
+        min-height: 88px;
+        padding: 0.45rem 0.2rem;
+        border-radius: 10px;
+    }
+
+    .loteria-card span {
+        font-size: 1.45rem;
+    }
+}

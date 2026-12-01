@@ -1,0 +1,27 @@
+
+export const cards = [
+  { id: 1, name: "El Cerebro", category: "SNC", emoji: "🧠", description: "Controla y coordina las funciones del cuerpo." },
+  { id: 2, name: "El Cerebelo", category: "SNC", emoji: "⚖️", description: "Coordina el equilibrio y los movimientos." },
+  { id: 3, name: "El Tronco encefálico", category: "SNC", emoji: "🧬", description: "Regula funciones vitales como la respiración." },
+  { id: 4, name: "La Médula espinal", category: "SNC", emoji: "🦴", description: "Comunica el encéfalo con el cuerpo." },
+  { id: 5, name: "La Corteza cerebral", category: "SNC", emoji: "🧠", description: "Participa en el pensamiento, percepción y movimiento." },
+  { id: 6, name: "El Tálamo", category: "SNC", emoji: "🔵", description: "Procesa y transmite información sensorial." },
+  { id: 7, name: "El Hipotálamo", category: "SNC", emoji: "🎯", description: "Regula la temperatura, hambre y sed." },
+  { id: 8, name: "Las Meninges", category: "SNC", emoji: "🛡️", description: "Membranas que protegen el encéfalo y la médula." },
+  { id: 9, name: "El Nervio óptico", category: "SNP", emoji: "👁️", description: "Transporta información visual hacia el encéfalo." },
+  { id: 10, name: "Los Nervios craneales", category: "SNP", emoji: "🕸️", description: "Conectan el encéfalo con distintas partes del cuerpo." },
+  { id: 11, name: "Los Nervios espinales", category: "SNP", emoji: "〰️", description: "Conectan la médula espinal con el cuerpo." },
+  { id: 12, name: "El Ganglio nervioso", category: "SNP", emoji: "🔴", description: "Agrupación de cuerpos neuronales fuera del SNC." },
+  { id: 13, name: "La Neurona sensitiva", category: "SNP", emoji: "📡", description: "Lleva información sensorial al sistema nervioso central." },
+  { id: 14, name: "La Neurona motora", category: "SNP", emoji: "💪", description: "Lleva órdenes hacia músculos y glándulas." },
+  { id: 15, name: "El Sistema simpático", category: "SNP", emoji: "❤️", description: "Prepara al cuerpo para situaciones de alerta." },
+  { id: 16, name: "El Sistema parasimpático", category: "SNP", emoji: "🌿", description: "Favorece el descanso y la digestión." },
+  { id: 17, name: "El Receptor sensorial", category: "SNP", emoji: "👂", description: "Detecta estímulos del entorno y del cuerpo." },
+  { id: 18, name: "La Célula de Schwann", category: "SNP", emoji: "🧫", description: "Forma mielina en muchos nervios periféricos." },
+  { id: 19, name: "La Mielina", category: "Ambos", emoji: "🧬", description: "Aísla axones y facilita la conducción nerviosa." },
+  { id: 20, name: "El Axón", category: "Ambos", emoji: "➰", description: "Conduce impulsos desde el cuerpo neuronal." },
+  { id: 21, name: "Las Dendritas", category: "Ambos", emoji: "🌿", description: "Reciben señales de otras células." },
+  { id: 22, name: "La Sinapsis", category: "Ambos", emoji: "🔗", description: "Permite la comunicación entre neuronas." },
+  { id: 23, name: "El Arco reflejo", category: "Ambos", emoji: "⚡", description: "Permite respuestas rápidas e involuntarias." },
+  { id: 24, name: "El Impulso nervioso", category: "Ambos", emoji: "⚡", description: "Señal eléctrica que recorre una neurona." }
+];
