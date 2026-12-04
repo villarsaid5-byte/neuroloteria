@@ -36,3 +36,14 @@ Abre `http://localhost:3000`. El servidor entrega la página y mantiene sincroni
 3. Abre la URL HTTPS que Render asigne. Comparte esa URL y el código de sala con los demás jugadores.
 
 GitHub almacena el código; Render mantiene ejecutándose el servidor Socket.IO. No publiques archivos `.env` ni credenciales. Las salas se guardan en memoria y se pierden si Render reinicia el servicio, así que esta configuración usa una sola instancia del servidor.
+
+## Publicar también con GitHub Pages
+
+GitHub Pages puede publicar los archivos estáticos de `frontend/`, pero no puede ejecutar el servidor Socket.IO. Configura Pages para que publiquen el repositorio completo desde la raíz de `main`.
+
+1. En GitHub abre **Settings → Pages**.
+2. En **Build and deployment**, selecciona **Deploy from a branch**.
+3. Elige `main` y `/ (root)`.
+4. Abre `https://USUARIO.github.io/neuroloteria/frontend/`.
+
+El frontend detecta automáticamente que no está ejecutándose en `localhost` y se conecta a `https://neuroloteria.onrender.com`. El sitio de Pages solo muestra la interfaz; las salas y la sincronización permanecen en Render.

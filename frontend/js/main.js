@@ -1,6 +1,24 @@
 import { speakCard } from "./voice.js";
 
-const socket = window.io();
+const socketServerUrl =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? window.location.origin
+        : "https://neuroloteria.onrender.com";
+
+if (!window.io) {
+    await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = `${socketServerUrl}/socket.io/socket.io.js`;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("No se pudo cargar Socket.IO."));
+        document.head.appendChild(script);
+    });
+}
+
+const socket = window.io(socketServerUrl, {
+    transports: ["polling", "websocket"]
+});
 const playerNameInput = document.getElementById("player-name");
 const roomCodeInput = document.getElementById("room-code-input");
 const createRoomButton = document.getElementById("create-room");
