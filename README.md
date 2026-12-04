@@ -44,6 +44,6 @@ GitHub Pages puede publicar los archivos estáticos de `frontend/`, pero no pued
 1. En GitHub abre **Settings → Pages**.
 2. En **Build and deployment**, selecciona **Deploy from a branch**.
 3. Elige `main` y `/ (root)`.
-4. Abre `https://USUARIO.github.io/neuroloteria/frontend/`.
+4. Abre `https://USUARIO.github.io/neuroloteria/`. La página raíz redirige al frontend.
 
 El frontend detecta automáticamente que no está ejecutándose en `localhost` y se conecta a `https://neuroloteria.onrender.com`. El sitio de Pages solo muestra la interfaz; las salas y la sincronización permanecen en Render.
